@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../data.dart';
 
-/// Pengganti gambar berupa warna dan ikon destinasi, dengan label kategori yang
-/// ditumpuk di atasnya (Stack). Ukurannya mengikuti ruang dari induk.
+/// Gambar destinasi dengan label kategori yang ditumpuk di atasnya (Stack).
+/// Jika gambar tidak ada atau gagal dimuat, dipakai ikon dan warna.
 class PanelDestinasi extends StatelessWidget {
   const PanelDestinasi({
     super.key,
@@ -12,6 +12,8 @@ class PanelDestinasi extends StatelessWidget {
   });
 
   final Destinasi destinasi;
+
+  /// Ukuran ikon cadangan.
   final double ukuranIkon;
 
   @override
@@ -19,13 +21,25 @@ class PanelDestinasi extends StatelessWidget {
     final ColorScheme skema = Theme.of(context).colorScheme;
     final TextTheme teks = Theme.of(context).textTheme;
 
+    // Salinan lokal agar tipenya otomatis non-null setelah dicek.
+    final String? path = destinasi.gambar;
+    final Widget cadangan = _LatarIkon(
+      destinasi: destinasi,
+      ukuranIkon: ukuranIkon,
+    );
+
     return Stack(
       fit: StackFit.expand,
       children: [
-        ColoredBox(color: destinasi.warna),
-        Center(
-          child: Icon(destinasi.ikon, size: ukuranIkon, color: Colors.white),
-        ),
+        if (path == null)
+          cadangan
+        else
+          Image.asset(
+            path,
+            fit: BoxFit.cover,
+            // Jika file tidak ditemukan, tampilkan ikon dan warna.
+            errorBuilder: (context, error, stackTrace) => cadangan,
+          ),
         Positioned(
           top: 8,
           left: 8,
@@ -44,6 +58,24 @@ class PanelDestinasi extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Latar cadangan: warna destinasi dengan ikon di tengah.
+class _LatarIkon extends StatelessWidget {
+  const _LatarIkon({required this.destinasi, required this.ukuranIkon});
+
+  final Destinasi destinasi;
+  final double ukuranIkon;
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: destinasi.warna,
+      child: Center(
+        child: Icon(destinasi.ikon, size: ukuranIkon, color: Colors.white),
+      ),
     );
   }
 }

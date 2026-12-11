@@ -21,6 +21,7 @@ class Destinasi {
     required this.hargaTiket,
     required this.ikon,
     required this.warna,
+    this.gambar,
   });
 
   final int id;
@@ -28,6 +29,7 @@ class Destinasi {
   final String lokasi;
   final String kategori;
   final String deskripsi;
+  final String? gambar;
 
   /// Harga tiket dalam rupiah; 0 berarti gratis.
   final int hargaTiket;
@@ -51,6 +53,7 @@ const List<Destinasi> daftarDestinasi = [
     hargaTiket: 0,
     ikon: Icons.water,
     warna: Color(0xFF0277BD),
+    gambar: 'assets/images/danau_toba.jpg',
   ),
   Destinasi(
     id: 2,
@@ -63,6 +66,7 @@ const List<Destinasi> daftarDestinasi = [
     hargaTiket: 100000,
     ikon: Icons.park,
     warna: Color(0xFF2E7D32),
+    gambar: 'assets/images/bukit_lawang.jpg',
   ),
   Destinasi(
     id: 3,
@@ -75,6 +79,7 @@ const List<Destinasi> daftarDestinasi = [
     hargaTiket: 10000,
     ikon: Icons.terrain,
     warna: Color(0xFF558B2F),
+    gambar: 'assets/images/bukit_gundaling.jpg',
   ),
   Destinasi(
     id: 4,
@@ -87,6 +92,7 @@ const List<Destinasi> daftarDestinasi = [
     hargaTiket: 10000,
     ikon: Icons.account_balance,
     warna: Color(0xFFB26A00),
+    gambar: 'assets/images/istana_maimun.jpg',
   ),
   Destinasi(
     id: 5,
@@ -99,6 +105,7 @@ const List<Destinasi> daftarDestinasi = [
     hargaTiket: 10000,
     ikon: Icons.water_drop,
     warna: Color(0xFF00838F),
+    gambar: 'assets/images/sipiso_piso.jpg',
   ),
   Destinasi(
     id: 6,
@@ -111,6 +118,7 @@ const List<Destinasi> daftarDestinasi = [
     hargaTiket: 15000,
     ikon: Icons.beach_access,
     warna: Color(0xFF5E35B1),
+    gambar: 'assets/images/pantai_cermin.jpg',
   ),
   Destinasi(
     id: 7,
@@ -123,6 +131,7 @@ const List<Destinasi> daftarDestinasi = [
     hargaTiket: 0,
     ikon: Icons.mosque,
     warna: Color(0xFF6D4C41),
+    gambar: 'assets/images/masjid_al_mashun.jpg',
   ),
 ];
 
