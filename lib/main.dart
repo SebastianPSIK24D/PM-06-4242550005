@@ -3,6 +3,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'data.dart';
+import 'halaman_detail.dart';
+import 'halaman_tidak_ditemukan.dart';
 import 'halaman_daftar.dart';
 import 'halaman_tentang.dart';
 import 'ukuran_layar.dart';
@@ -12,9 +15,12 @@ const Color warnaBenih = Color(0xFF00796B);
 
 void main() => runApp(const WisataApp());
 
-/// Konfigurasi rute: dua tab (Destinasi dan Tentang).
+/// Konfigurasi rute: dua tab, dan detail destinasi di bawah tab pertama.
 final GoRouter router = GoRouter(
   initialLocation: '/',
+  // Alamat yang tidak cocok dengan rute mana pun.
+  errorBuilder: (context, state) =>
+      const HalamanTidakDitemukan(pesan: 'Halaman tidak ditemukan.'),
   routes: [
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => KerangkaNavigasi(shell: shell),
@@ -24,6 +30,20 @@ final GoRouter router = GoRouter(
             GoRoute(
               path: '/',
               builder: (context, state) => const HalamanDaftar(),
+              routes: [
+                GoRoute(
+                  path: 'destinasi/:id', // URL lengkap: /destinasi/3
+                  builder: (context, state) {
+                    // Parameter jalur selalu String dan bisa null.
+                    final int? id = int.tryParse(
+                      state.pathParameters['id'] ?? '',
+                    );
+                    return HalamanDetail(
+                      destinasi: id == null ? null : cariDestinasi(id),
+                    );
+                  },
+                ),
+              ],
             ),
           ],
         ),
